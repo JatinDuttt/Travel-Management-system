@@ -68,6 +68,9 @@ Send `Authorization: Bearer <token>` on protected calls.
 powershell -ExecutionPolicy Bypass -File scripts\seed.ps1 -BaseUrl http://localhost:8081
 ```
 
+## Deploy the frontend to Vercel
+Import this GitHub repository into Vercel and set the project root directory to `frontend`. Vercel builds the Vite app with `npm run build` and publishes `dist`. The included `frontend/vercel.json` forwards `/api/*` requests to the existing API at `https://travel.duttjatin.pro`; the backend CORS setting allows Vercel domains. The API and MySQL database remain on the existing backend host.
+
 ## Deployment
 1. **Infrastructure:** `cd infra && terraform init && terraform apply` creates the EC2 instance (Ubuntu 24.04, Docker installed on first boot), an Elastic IP, a key pair and a security group.
 2. **DNS:** point an A record for your domain at the Elastic IP, then set the domain in `deploy/Caddyfile` and `CORS_ORIGIN` in `deploy/docker-compose.prod.yml`. Caddy requests and renews the TLS certificate automatically. Ports 80 and 443 must be open in the security group.

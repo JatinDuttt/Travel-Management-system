@@ -12,6 +12,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
+import java.time.LocalDateTime;
 
 @RestController
 @RequestMapping("/api/auth")
@@ -45,6 +46,8 @@ public class AuthController {
         User u = users.findByEmail(r.email().toLowerCase())
                 .filter(x -> encoder.matches(r.password(), x.getPassword()))
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid email or password"));
+        u.setLastLoginAt(LocalDateTime.now());
+        users.save(u);
         return new AuthResponse(jwt.generate(u.getEmail(), u.getRole().name()), u.getRole().name());
     }
 }

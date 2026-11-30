@@ -1,5 +1,6 @@
-// Backend URL: set VITE_API_URL in frontend/.env to change it (e.g. your deployed API).
-const BASE = import.meta.env.VITE_API_URL ?? "http://localhost:8081";
+// Requests use the same origin in production (Vercel rewrites /api to the backend).
+// Vite proxies /api to localhost:8081 during local development.
+const BASE = import.meta.env.VITE_API_URL ?? "";
 
 export async function api(path, { method = "GET", body, token } = {}) {
   const res = await fetch(BASE + path, {
